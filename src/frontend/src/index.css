@@ -1,0 +1,107 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/assets/fonts/Satoshi.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 18 4% 9%;
+    --foreground: 220 15% 92%;
+    --card: 18 4% 12%;
+    --card-foreground: 220 15% 92%;
+    --popover: 18 4% 12%;
+    --popover-foreground: 220 15% 92%;
+    --primary: 270 80% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 20% 18%;
+    --secondary-foreground: 220 15% 80%;
+    --muted: 220 15% 15%;
+    --muted-foreground: 220 10% 55%;
+    --accent: 250 70% 60%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 15% 18%;
+    --input: 220 15% 18%;
+    --ring: 270 80% 65%;
+    --radius: 0.5rem;
+
+    /* OKLCH tokens */
+    --color-bg: 0.12 0.008 260;
+    --color-surface: 0.15 0.01 260;
+    --color-surface-2: 0.18 0.012 260;
+    --color-border: 0.22 0.015 260;
+    --color-primary: 0.6 0.22 290;
+    --color-primary-light: 0.72 0.18 285;
+    --color-accent: 0.55 0.25 250;
+    --color-text: 0.92 0.01 260;
+    --color-muted: 0.55 0.02 260;
+  }
+}
+
+* {
+  border-color: oklch(var(--color-border));
+}
+
+body {
+  background-color: oklch(var(--color-bg));
+  color: oklch(var(--color-text));
+  font-family: "Satoshi", "General Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom slider track accent */
+[data-slot="slider"] [data-slot="slider-track"] {
+  background: oklch(var(--color-surface-2));
+}
+[data-slot="slider"] [data-slot="slider-range"] {
+  background: linear-gradient(
+    90deg,
+    oklch(var(--color-accent)),
+    oklch(var(--color-primary))
+  );
+}
+[data-slot="slider"] [data-slot="slider-thumb"] {
+  border-color: oklch(var(--color-primary));
+  background: oklch(var(--color-surface));
+}
+
+.preset-btn {
+  background: oklch(var(--color-surface-2));
+  border: 1px solid oklch(var(--color-border));
+  color: oklch(var(--color-text));
+  transition: all 0.2s;
+}
+.preset-btn:hover {
+  border-color: oklch(var(--color-primary));
+  background: oklch(0.22 0.04 290);
+}
+.preset-btn.active {
+  border-color: oklch(var(--color-primary));
+  background: linear-gradient(135deg, oklch(0.2 0.06 290), oklch(0.22 0.08 250));
+  color: oklch(var(--color-primary-light));
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(var(--color-bg));
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(var(--color-border));
+  border-radius: 2px;
+}
